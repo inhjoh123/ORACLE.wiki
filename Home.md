@@ -54,65 +54,61 @@ sqlplus 명령어
 다음에 접속됨 뜨고  
 SQL>  
 뜨면 OK..  
-//orcl 폴더 디렉토리 백업  
-C:\Users\----\----\admin\orcl
-2단계
-//내가 관리할 파일 만들기
-//테이블 공간 만들기
-myts라는 이름의 테이블스페이스를 만든다.
-저장위치 지정
-용량설정
-SQL>CREATE TABLESPACE myts 
-DATAFILE 'C:\Users\INHEE\Documents\admin\orcl\myts.dbf' 
-SIZE 100M AUTOEXTEND ON NEXT 5M;
-3단계
-개인계정
-12 이전 버전(18포함)
-create user 이름 >> 계정 생성 //아이디 패스워드 잊으면 끝!!기억해야함
-identified by 7700 >> 패스워드 설정
-default tablespace myts temporary tablespace temp;
-18 이후 버전
-create user c##inhee identified by 7700 default tablespace myts temporary tablespace temp;
-ALTER SESSION SET "_ORACLE_SCRIPT"=true; 실행하고 c##붙이고 생성
-
-4단계 관리자가 개인계정에 권한부여
-grant dba, connect, resource to c##inhee;
-5단계
-exit로 빠져나왔다 개인계정으로 다시들어가보자
-사용자명 c##inhee
-비밀번호 7700
-일반적으로 
-C:\Users\INHEE>sqlplus c##inhee/7700
-로 로그인
-select user from dual;//생성된 계정 확인 명령어
-
+//orcl 폴더 디렉토리 백업    
+C:\Users\----\----\admin\orcl  
+2단계  
+//내가 관리할 파일 만들기  
+//테이블 공간 만들기  
+myts라는 이름의 테이블스페이스를 만든다.  
+저장위치 지정  
+용량설정  
+SQL>CREATE TABLESPACE myts  
+DATAFILE 'C:\Users\INHEE\Documents\admin\orcl\myts.dbf'  
+SIZE 100M AUTOEXTEND ON NEXT 5M;  
+3단계  
+개인계정  
+identified by 7700 >> 패스워드 설정  
+default tablespace myts temporary tablespace temp;  
+18 이후 버전  
+ALTER SESSION SET "_ORACLE_SCRIPT"=true; //실행하고 c##붙이고 생성  
+create user c##name identified by 비밀번호 default tablespace myts temporary tablespace temp;  
+12 이전 버전(18포함)  
+create user 이름 >> 계정 생성 //아이디 패스워드 잊으면 끝!!기억해야함  
+4단계 관리자가 개인계정에 권한부여  
+grant dba, connect, resource to 계정명;  
+5단계  
+exit로 빠져나왔다 개인계정으로 다시들어가보자  
+사용자명 계정명  
+비밀번호 비밀번호    
+일반적으로  
+C:\Users\INHEE>sqlplus 계정명/비밀번호  
+로 한방에 로그인  
+select user from dual;//생성된 계정 확인 명령어  
+  
 //
 SQL Developer 모드로
-//
-오라클사이트에서 검색에 SQL Developer 다운받아서 설치
-콘솔에서도 할수도 있고 developer에서 할수도 있다.
-계정은 콘솔에서 만들고나서
-//
-developer에서 초록색 더하기 버튼 Name 개인계정
-사용자 정보 비밀번호 입력후 
-sid를 orcl로
-테스트 먼저해서 성공이 뜨면 접속
-//
-데이터에 대한 질문(명령) : 쿼리
-DB 잘한다 = 질문을 잘한다
-성능 = 속도
-SQL structure query language
-구조체->체계화된, 잘(good)
-질문을 잘 할수있는 언어
-SQL은 제어문이 없다
-PL/SQL(제어문 포함)
-
-테이블은 데이터 무결성이 반드시 지켜져야 한다. 보장
-과거 현재 미래 데이터 모두 스키마가 지켜져야 한다.
-//
-
-
-//
-콘솔에서 작업하고 developer에서 확인 가능 ztrl+enter로는 확인 가능한데
-F5는 developer에코드가 commit까지 실행되면 다시 코드 내용으로 바뀜
-콘솔에서도 다시 원상태로 된것 확인
+//  
+오라클사이트에서 검색에 SQL Developer 다운받아서 설치  
+콘솔에서도 할수도 있고 developer에서 할수도 있다.  
+계정은 콘솔에서 만들고나서  
+//  
+developer에서 초록색 더하기 버튼 Name 개인계정  
+사용자 정보 비밀번호 입력후   
+sid를 orcl로(설치할때 설정한 것으로)   
+테스트 먼저해서 성공이 뜨면 접속  
+//  
+데이터에 대한 질문(명령) : 쿼리  
+DB 잘한다 = 질문을 잘한다  
+성능 = 속도  
+SQL structure query language  
+구조체->체계화된, 잘(good)  
+질문을 잘 할수있는 언어  
+SQL은 제어문이 없다  
+PL/SQL(제어문 포함)  
+  
+테이블은 데이터 무결성이 반드시 지켜져야 한다. 보장  
+과거 현재 미래 데이터 모두 스키마가 지켜져야 한다.  
+//  
+콘솔에서 작업하고 developer에서 확인 가능 ctrl+enter로는 확인 가능한데  
+F5는 developer에코드가 commit까지 실행되면 다시 코드 내용으로 바뀜  
+콘솔에서도 다시 원상태로 된것 확인  
