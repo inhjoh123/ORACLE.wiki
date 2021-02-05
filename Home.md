@@ -116,3 +116,5 @@ F5는 developer에코드가 commit까지 실행되면 다시 코드 내용으로
 ctrl +enter기능 체크  
 select문 이어서 두줄 있을때
 커서있는부분만 출력
+select count(*) from tab01;
+select count(sal) from tab01;
