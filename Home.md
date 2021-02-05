@@ -112,3 +112,5 @@ PL/SQL(제어문 포함)
 콘솔에서 작업하고 developer에서 확인 가능 ctrl+enter로는 확인 가능한데  
 F5는 developer에코드가 commit까지 실행되면 다시 코드 내용으로 바뀜  
 콘솔에서도 다시 원상태로 된것 확인  
+
+ctrl +enter기능 체크
